@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Profil Ralf Homner · Microsoft System Engineer</title>
+<style>
+  /* Farben aus dem Logo: Orange #FBB040, Grau #59595B */
+  :root{
+    --orange:#FBB040; --orange-dunkel:#C9801A; --orange-hell:#FEF3E0;
+    --grau:#59595B; --grau-dunkel:#3A3A3C; --grau-mittel:#86868A; --linie:#E4E4E6; --flaeche:#F6F6F7;
+  }
+  @page{
+    size:A4; margin:16mm 16mm 18mm 16mm;
+    @bottom-left{content:"Ralf Homner · Microsoft System Engineer"; font:8pt 'Segoe UI',Arial,sans-serif; color:#86868A}
+    @bottom-right{content:"Seite " counter(page) " von " counter(pages); font:8pt 'Segoe UI',Arial,sans-serif; color:#86868A}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font:9.6pt/1.45 'Segoe UI',Arial,sans-serif;color:var(--grau-dunkel);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* Kopf */
+  .kopf{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:3px solid var(--orange)}
+  .kopf img{height:46px}
+  .kontakt{text-align:right;font-size:8.8pt;line-height:1.5;color:var(--grau)}
+  .kontakt b{color:var(--grau-dunkel);font-weight:600}
+
+  /* Vorstellung */
+  .hero{display:flex;gap:22px;align-items:stretch;margin-top:20px}
+  .foto{width:112px;flex-shrink:0;border-radius:6px;overflow:hidden;border-bottom:4px solid var(--orange)}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-text{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .name{font-size:24pt;font-weight:300;color:var(--grau);letter-spacing:.2px;line-height:1.1}
+  .titel{font-size:11pt;white-space:nowrap;font-weight:600;color:var(--grau-dunkel);margin-top:4px}
+  .titel span{color:var(--orange-dunkel)}
+  .kurz{margin-top:9px;color:var(--grau);font-size:9.6pt}
+
+  .fakten{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .fakt{background:var(--flaeche);border-left:3px solid var(--orange);padding:7px 10px;border-radius:0 4px 4px 0}
+  .fakt b{display:block;font-size:13pt;font-weight:600;color:var(--grau-dunkel);line-height:1.15}
+  .fakt span{font-size:8pt;color:var(--grau-mittel)}
+
+  /* Abschnitte */
+  h2{font-size:10.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--grau);margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:14px;height:14px;background:var(--orange);border-radius:2px;flex-shrink:0}
+  h2::after{content:"";flex:1;height:1px;background:var(--linie)}
+
+  .skills{display:grid;grid-template-columns:150px 1fr;row-gap:7px;column-gap:14px}
+  .skills dt{font-weight:600;color:var(--grau-dunkel);font-size:9.2pt;padding-top:2px}
+  .skills dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+  .chip{display:inline-block;padding:1.5px 8px;border-radius:10px;background:var(--flaeche);border:1px solid var(--linie);font-size:8.6pt;color:var(--grau-dunkel);white-space:nowrap}
+  .chip.kern{background:var(--orange-hell);border-color:#F6D49A;font-weight:600}
+
+  .drei{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+  .drei h3{font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--orange-dunkel);margin:0 0 5px}
+  .drei ul{margin:0;padding:0;list-style:none}
+  .drei li{padding:1px 0;color:var(--grau-dunkel)}
+  .drei li small{color:var(--grau-mittel)}
+
+  /* Projekte */
+  .projekt{display:grid;grid-template-columns:92px 1fr;column-gap:16px;padding:8px 0;border-top:1px solid var(--linie);break-inside:avoid}
+  .projekt:first-of-type{border-top:none}
+  .zeit{font-size:8.8pt;font-weight:600;color:var(--orange-dunkel);padding-top:1px}
+  .kunde{font-size:10.5pt;font-weight:700;color:var(--grau-dunkel)}
+  .meta{font-size:8.6pt;color:var(--grau-mittel);margin:1px 0 4px}
+  .rolle{font-weight:600;color:var(--grau);font-size:9.2pt}
+  .projekt ul{margin:3px 0 0;padding-left:15px}
+  .projekt li{margin:1px 0}
+  .projekt li::marker{color:var(--orange)}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .tags .chip{font-size:7.8pt;padding:0 7px}
+
+  .frueher{display:grid;grid-template-columns:92px 1fr;column-gap:16px;row-gap:3px;font-size:9pt}
+  .frueher .zeit{font-weight:600}
+  .neue-seite{break-before:page}
+
+  /* Webansicht (öffentliche Seite): Blatt mittig, Knopf oben, schmale Bildschirme */
+  @media screen{
+    html{background:#ECECEE}
+    body{max-width:860px;margin:24px auto;padding:36px 44px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08);border-radius:6px;font-size:10.5pt}
+    .neue-seite{break-before:auto}
+    .leiste{display:flex;justify-content:flex-end;margin:-16px -20px 14px 0}
+    .leiste button{font:600 10pt 'Segoe UI',Arial,sans-serif;background:var(--orange);color:#3A3A3C;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+    .leiste button:hover{background:#F5A020}
+  }
+  @media screen and (max-width:700px){
+    body{margin:0;padding:18px 16px;border-radius:0;box-shadow:none}
+    .leiste{margin:0 0 12px}
+    .kopf{flex-direction:column;gap:10px}
+    .kontakt{text-align:left}
+    .hero{flex-direction:column;align-items:flex-start}
+    .titel{white-space:normal}
+    .fakten{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr}
+    .drei{grid-template-columns:1fr}
+    .projekt,.frueher{grid-template-columns:1fr}
+  }
+  @media print{ .leiste{display:none} }
+</style>
+</head>
+<body>
+<div class="leiste"><button onclick="window.print()">Als PDF speichern</button></div>
+
+<div class="kopf">
+  <img src="logo.png" alt="it.consulting ralf homner">
+  <div class="kontakt">
+    <b>Ralf Homner</b><br>
+    Paderborn<br>
+    <a href="tel:+4917673955713" style="color:inherit;text-decoration:none">0176 739 557 13</a><br>
+    <a href="mailto:rhomner@gmx.de" style="color:inherit;text-decoration:none">rhomner@gmx.de</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="foto"><img src="foto.png" alt="Ralf Homner"></div>
+  <div class="hero-text">
+    <div class="name">Ralf Homner</div>
+    <div class="titel">Microsoft System Engineer <span>·</span> Hyper-V <span>·</span> Windows Server <span>·</span> SCCM <span>·</span> PowerShell</div>
+    <div class="kurz">
+      Über 25 Jahre IT-Erfahrung, davon viele Jahre im Betrieb, Aufbau und in der Migration von Microsoft-Infrastrukturen in Unternehmen mit über 1.000 Mitarbeitenden. Schwerpunkt Hyper&#8209;V Failover Cluster mit SAN-Anbindung, Windows Server, Active Directory sowie Patch- und Client-Management mit SCCM / MECM. Dazu Projektmanagement und die Fähigkeit, Technik verständlich ans Management zu bringen.
+    </div>
+  </div>
+</div>
+
+<div class="fakten">
+  <div class="fakt"><b>25+ Jahre</b><span>IT-Erfahrung</span></div>
+  <div class="fakt"><b>Virtualisierung</b><span>Hyper-V Failover Cluster</span></div>
+  <div class="fakt"><b>MS Infrastruktur</b><span>Win Server, MS SQL, SCVMM</span></div>
+  <div class="fakt"><b>Automatisierung</b><span>PowerShell, Python, VBA</span></div>
+</div>
+
+<h2>Kernkompetenzen</h2>
+<dl class="skills">
+  <dt>Virtualisierung</dt>
+  <dd><span class="chip kern">Hyper-V Failover Cluster</span><span class="chip kern">SCVMM</span><span class="chip">VMware vSphere</span><span class="chip">VMware NSX</span><span class="chip">VxRail</span><span class="chip">Performance-Analyse</span><span class="chip">RZ-Migration</span></dd>
+  <dt>Windows Server</dt>
+  <dd><span class="chip kern">Windows Server 2003–2025</span><span class="chip kern">Active Directory</span><span class="chip">Group Policies</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">Zertifikate</span><span class="chip">IIS</span><span class="chip">Fileserver</span></dd>
+  <dt>Patchmanagement</dt>
+  <dd><span class="chip kern">SCCM / MECM</span><span class="chip kern">WSUS</span><span class="chip">Intune</span><span class="chip">BatchPatch</span><span class="chip">Application- &amp; Patchmanagement</span></dd>
+  <dt>Storage &amp; Hardware</dt>
+  <dd><span class="chip">HPE Alletra</span><span class="chip">Dell Unity</span><span class="chip">SAN, FC, LUNs</span><span class="chip kern">Dell &amp; HPE Server</span><span class="chip">Dell OpenManage Enterprise</span></dd>
+  <dt>Automatisierung</dt>
+  <dd><span class="chip kern">PowerShell</span><span class="chip">Ansible</span><span class="chip">VBS / Batch</span><span class="chip">Python</span></dd>
+  <dt>Betrieb &amp; Sicherheit</dt>
+  <dd><span class="chip">MS SQL Server</span><span class="chip">SCOM</span><span class="chip">Zabbix</span><span class="chip">Veeam</span><span class="chip">Nessus</span></dd>
+  <dt>Prozesse &amp; Tools</dt>
+  <dd><span class="chip">ITIL Incident &amp; Change</span><span class="chip">2nd / 3rd Level</span><span class="chip">ServiceNow</span><span class="chip">JIRA</span></dd>
+  <dt>Projektmanagement</dt>
+  <dd><span class="chip">Infrastrukturprojekte</span><span class="chip">Datacenter-Planung</span><span class="chip">Capex/Opex-Analysen</span><span class="chip">Vendor Management</span></dd>
+</dl>
+
+<h2>Auf einen Blick</h2>
+<div class="drei">
+  <div>
+    <h3>Branchen</h3>
+    <ul><li>Banken</li><li>Behörden</li><li>Industrie &amp; Automotive</li><li>Pharma</li><li>IT-Dienstleister</li><li>Telekommunikation</li></ul>
+  </div>
+  <div>
+    <h3>Sprachen</h3>
+    <ul><li>Deutsch <small>Muttersprache</small></li><li>Englisch <small>C2, verhandlungssicher</small></li><li>Französisch <small>Grundkenntnisse</small></li><li>Spanisch <small>Grundkenntnisse</small></li></ul>
+  </div>
+  <div>
+    <h3>Ausbildung</h3>
+    <ul><li>Fachinformatiker Systemintegration</li></ul>
+    <h3 style="margin-top:12px">Einsatz</h3>
+    <ul><li>Freiberuflich oder ANÜ</li><li>Remote und vor Ort</li><li>Deutschlandweit</li></ul>
+  </div>
+</div>
+
+<h2 class="neue-seite">Projekte</h2>
+
+<div class="projekt">
+  <div class="zeit">11/2026 –<br>heute</div>
+  <div>
+    <div class="kunde">SOMI Services GmbH (über SOMI Experts)</div>
+    <div class="meta">IT-Dienstleister (Frankfurt am Main) · Applikations- &amp; Infrastrukturbetrieb</div>
+    <div class="rolle">Senior Application Operations Engineer / Technical Application Consultant</div>
+    <ul><li>Technische Discovery: Analyse bestehender Applikationslandschaften sowie Identifikation relevanter Server, Datenbanken, Schnittstellen und Infrastrukturabhängigkeiten</li><li>Applikationsbetrieb: Untersuchung kritischer Services, Betriebsprozesse, Monitoring-Möglichkeiten sowie potenzieller Fehlerquellen</li><li>Webserver &amp; Loadbalancing: Überprüfung von Webserver- und Loadbalancer - Konfigurationen sowie Durchführung von Erreichbarkeits -, Routing- und Health - Checks</li><li>Datenbanken: Analyse applikationsnaher SQL-Datenbanken, insbesondere MySQL, einschließlich Verbindungsprüfung und Fehlerdiagnose</li></ul>
+    <div class="tags"><span class="chip">MS SQL</span><span class="chip">MySQL</span><span class="chip">Webserver &amp; Loadbalancing</span><span class="chip">SonicWall / Firewall</span><span class="chip">Applikationsbetrieb</span><span class="chip">Monitoring</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">11/2026 –<br>heute</div>
+  <div>
+    <div class="kunde">Hoppe Engineering + Tooling GmbH</div>
+    <div class="meta">Automobilzulieferer / Werkzeug- &amp; Spritzgussbau (Paderborn / Noventa di Piave)</div>
+    <div class="rolle">KI-Consultant / Solution Architect (On-Premises KI &amp; CAD-Prüfung)</div>
+    <ul><li>Klärung der Anforderungen und offenen Punkte mit dem Auftraggeber in einem Workshop zu Projektbeginn</li><li>Erstellung eines Fehlerkatalogs und Interview-Formulars (Deutsch/Italienisch) und Begleitung der Erfassung der Fehlergründe gemeinsam mit den Konstrukteuren des Auftraggebers</li><li>Aufbau einer durchsuchbaren Wissensbasis (Datenbank, Ähnlichkeitssuche, lokales Sprachmodell) mit Weboberfläche für die Standorte Paderborn und Noventa di Piave</li><li>Installation und Inbetriebnahme beim Auftraggeber sowie Bewertung der Ergebnisse anhand der vorhandenen Teilehistorien</li></ul>
+    <div class="tags"><span class="chip">Lokale KI / On-Premises LLM</span><span class="chip">STEP / CAD-Analyse</span><span class="chip">TISAX / IT-Security</span><span class="chip">Wissensbasis &amp; Ähnlichkeitssuche</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">03/2026 –<br>heute</div>
+  <div>
+    <div class="kunde">Deutscher Wetterdienst (DWD, über 6PAC Xperts)</div>
+    <div class="meta">Bundesbehörde (Offenbach) · IT-Infrastruktur &amp; Rechenzentrum</div>
+    <div class="rolle">Senior Consultant Hyper-V / SCVMM (onDemand)</div>
+    <ul><li>Regelmäßiger technischer Austausch und onDemand-Consulting zum Betrieb der Hyper-V-Infrastruktur beim Deutschen Wetterdienst (DWD)</li><li>Schwerpunkt System Center Virtual Machine Manager (SCVMM), Cluster-Betrieb und Virtualisierungsarchitektur</li></ul>
+    <div class="tags"><span class="chip">Hyper-V</span><span class="chip">SCVMM</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">07/2026 –<br>08/2026</div>
+  <div>
+    <div class="kunde">Terracloud / Wortmann AG</div>
+    <div class="meta">IT-Dienstleister · ca. 700 Mitarbeitende</div>
+    <div class="rolle">Hyper-V Consultant</div>
+    <ul><li>Identifikation und Behebung von Performance-Problemen in mehreren Hyper-V-Clustern</li></ul>
+    <div class="tags"><span class="chip">Hyper-V</span><span class="chip">Failover Cluster</span><span class="chip">Performance</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">03/2026 –<br>09/2026</div>
+  <div>
+    <div class="kunde">Audi F1 Racing</div>
+    <div class="meta">Automotive · ca. 400 Mitarbeitende</div>
+    <div class="rolle">Windows Administrator / Hyper-V Consultant</div>
+    <ul><li>Administration und Optimierung der Hyper-V-Cluster</li><li>Anbindung an HPE Alletra und Dell Unity</li></ul>
+    <div class="tags"><span class="chip">Hyper-V</span><span class="chip">Windows Server</span><span class="chip">HPE Alletra</span><span class="chip">Dell Unity</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">04/2025 –<br>10/2025</div>
+  <div>
+    <div class="kunde">LZPD (Polizei NRW)</div>
+    <div class="meta">Öffentlicher Dienst · ca. 1.400 Mitarbeitende</div>
+    <div class="rolle">System Engineer, Hardware-Rollout im Rechenzentrum</div>
+    <ul><li>Installation von Dell-Servern im Rahmen des HiPos-Rollouts</li><li>Pflege von Dell OpenManage Enterprise</li><li>Optimierung von Security-Gruppen in VMware NSX</li></ul>
+    <div class="tags"><span class="chip">Dell</span><span class="chip">OpenManage</span><span class="chip">VMware NSX</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">08/2024 –<br>02/2025</div>
+  <div>
+    <div class="kunde">CGM (über SThree)</div>
+    <div class="meta">Pharma · ca. 9.200 Mitarbeitende</div>
+    <div class="rolle">System Engineer / Migrations Manager</div>
+    <ul><li>Migration eines Bestellsystems in eine Private Cloud</li><li>Migration von Software und FTP-Accounts mit Ansible</li><li>Abstimmung mit über 100 Kunden, Tracking in JIRA, 2nd/3rd Level Support</li></ul>
+    <div class="tags"><span class="chip">Migration</span><span class="chip">Ansible</span><span class="chip">JIRA</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">05/2023 –<br>heute</div>
+  <div>
+    <div class="kunde">Serviceware (PMCS GmbH &amp; Co. KG)</div>
+    <div class="meta">Softwarehersteller / Systemhaus · Einsätze bei Endkunden</div>
+    <div class="rolle">System Engineer Hyper-V Failover Cluster</div>
+    <ul><li>Installation und Konfiguration von Hyper-V Failover Clustern (2 bis 8 Nodes) bei Endkunden</li><li>Migration von Hyper-V-Clustern und Hyper-V-basierten Rechenzentren</li><li>Installation und Konfiguration von MS SCCM</li></ul>
+    <div class="tags"><span class="chip">Hyper-V</span><span class="chip">SCVMM</span><span class="chip">SCCM</span><span class="chip">Migration</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">05/2023 –<br>04/2024</div>
+  <div>
+    <div class="kunde">LZPD (Polizei NRW)</div>
+    <div class="meta">Behörde · ca. 1.400 Mitarbeitende</div>
+    <div class="rolle">Application Manager / System Administrator</div>
+    <ul><li>Application Management für zwei polizeiliche Verfahren, 2nd Level Support</li><li>Administration und Monitoring von Windows Server 2019, MS SQL und IIS</li><li>Koordination der Migration eines kritischen Verfahrens, Change Management nach ITIL</li></ul>
+    <div class="tags"><span class="chip">Windows Server</span><span class="chip">MS SQL</span><span class="chip">IIS</span><span class="chip">ITIL</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">02/2022 –<br>12/2022</div>
+  <div>
+    <div class="kunde">Consors Bank</div>
+    <div class="meta">Bank · ca. 2.000 Mitarbeitende</div>
+    <div class="rolle">System Administrator, 2nd/3rd Level „Run the Bank“</div>
+    <ul><li>Administration von Windows Server 2008 bis 2022 im Enterprise-Umfeld, Hyper-V und VMware</li><li>Application- und Patchmanagement der Serverlandschaft</li><li>MS SQL, Citrix, Zertifikatsmanagement, EMC-Fileserver, DNS, GPO</li><li>Incident-Bearbeitung nach ITIL mit JIRA und ServiceNow, Security-Rescans mit Nessus</li></ul>
+    <div class="tags"><span class="chip">Windows Server</span><span class="chip">PowerShell</span><span class="chip">Patchmanagement</span><span class="chip">GPO</span><span class="chip">ServiceNow</span><span class="chip">Nessus</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">03/2020 –<br>heute</div>
+  <div>
+    <div class="kunde">igus GmbH</div>
+    <div class="meta">Industrie · ca. 3.000 Mitarbeitende</div>
+    <div class="rolle">System Administrator / Projektmanagement Infrastruktur</div>
+    <ul><li>Administration von Active Directory im Enterprise-Umfeld, DHCP, DNS</li><li>Betrieb virtueller Umgebungen mit Hyper-V, SCVMM, VMware und VxRail, SCCM</li><li>Projektmanagement im Bereich Infrastruktur, Automatisierung mit PowerShell</li></ul>
+    <div class="tags"><span class="chip">Active Directory</span><span class="chip">Hyper-V</span><span class="chip">VxRail</span><span class="chip">PowerShell</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">03/2020 –<br>07/2021</div>
+  <div>
+    <div class="kunde">Minebea</div>
+    <div class="meta">Wäge- und Inspektionstechnik · ca. 78.000 Mitarbeitende</div>
+    <div class="rolle">System Engineer / Projektmanager</div>
+    <ul><li>Planung und Koordination des Projekts „Datacenter NextGen“</li><li>Capex/Opex-Analyse für das Top-Management</li><li>Administration der Microsoft-Infrastruktur: Active Directory, GPO, NAS, PowerShell</li></ul>
+    <div class="tags"><span class="chip">Datacenter</span><span class="chip">Projektmanagement</span><span class="chip">Active Directory</span></div>
+  </div>
+</div>
+
+<div class="projekt">
+  <div class="zeit">08/2020 –<br>03/2021</div>
+  <div>
+    <div class="kunde">Frankenfeld Spedition GmbH</div>
+    <div class="meta">Logistik · ca. 150 Mitarbeitende</div>
+    <div class="rolle">System Engineer / Projektmanager</div>
+    <ul><li>Active Directory, Hyper-V, 1st bis 3rd Level Support</li><li>Installation und Konfiguration der Datensicherung mit Veeam</li><li>Vendor Management und IT-Projektmanagement</li></ul>
+    <div class="tags"><span class="chip">Active Directory</span><span class="chip">Hyper-V</span><span class="chip">Veeam</span></div>
+  </div>
+</div>
+
+<h2>Frühere Stationen</h2>
+<div class="frueher">
+  <div class="zeit">2011 – 2018</div><div><b>dSPACE</b> · Softwaretest, Konzeption automatisierter Tests</div>
+  <div class="zeit">2008</div><div><b>T-Mobile</b> · Consultant / PM, Konzeption und Datenmodell (ETL)</div>
+  <div class="zeit">2006 – 2007</div><div><b>Deutsche Bank</b> · Business Analyst / PM, Datenbank-Entwicklung</div>
+  <div class="zeit">2005</div><div><b>Daimler AG</b> · Datenbank-Entwicklung und Beratung</div>
+  <div class="zeit">2000 – 2003</div><div><b>ADM Institut</b> · IT-Administration</div>
+</div>
+
+</body>
+</html>
